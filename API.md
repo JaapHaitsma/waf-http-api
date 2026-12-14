@@ -4,6 +4,8 @@
 
 ### WafHttpApi <a name="WafHttpApi" id="waf-http-api.WafHttpApi"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 *Example*
 
 ```typescript
