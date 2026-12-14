@@ -32,7 +32,7 @@ The `waf-http-api` construct automatically:
 ## Prerequisites
 
 - AWS CLI configured with appropriate credentials
-- Node.js 18+ installed
+- Node.js 22+ installed
 - AWS CDK CLI installed (`npm install -g aws-cdk`)
 
 ## Getting Started

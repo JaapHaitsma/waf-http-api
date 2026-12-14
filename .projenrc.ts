@@ -55,7 +55,9 @@ const project = new awscdk.AwsCdkConstructLibrary({
   },
 });
 
-project.addDevDeps("husky", "lint-staged");
+// The weekly upgrade workflow never crosses a major version, so this one is raised by hand.
+// It still keeps the lockfile current within the range.
+project.addDevDeps("husky", "lint-staged@^17");
 
 project.package.addField("lint-staged", {
   "*.{js,ts,json,md}": ["prettier --write", "eslint --fix"],

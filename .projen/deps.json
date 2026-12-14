@@ -83,6 +83,7 @@
     },
     {
       "name": "lint-staged",
+      "version": "^17",
       "type": "build"
     },
     {
