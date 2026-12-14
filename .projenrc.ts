@@ -1,4 +1,4 @@
-import { awscdk, ReleasableCommits, TextFile } from "projen";
+import { awscdk, github, ReleasableCommits, TextFile } from "projen";
 
 const project = new awscdk.AwsCdkConstructLibrary({
   name: "waf-http-api",
@@ -37,6 +37,14 @@ const project = new awscdk.AwsCdkConstructLibrary({
   jest: true,
   projenrcTs: true,
   repositoryUrl: "https://github.com/JaapHaitsma/waf-http-api.git",
+  githubOptions: {
+    pullRequestLintOptions: {
+      // GitHub restricts pull_request_target on public repositories by default, so the lint
+      // workflow failed to start on every PR. It only reads the PR title, which pull_request
+      // allows with a read-only token and no secrets.
+      trigger: github.PullRequestLintTrigger.PULL_REQUEST,
+    },
+  },
   // Weekly dependency upgrade PRs. This was disabled, which is how jsii drifted onto an
   // End-of-Support release line without anything flagging it.
   depsUpgradeOptions: {
