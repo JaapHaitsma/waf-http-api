@@ -102,6 +102,9 @@ new TextFile(project, ".eslintignore", {
 // Without this they are packed into the npm tarball - example/typescript/package-lock.json
 // alone was 156kB of a 160kB package.
 project.npmignore?.addPatterns("/example/");
+// Repo-only files that projen does not ignore by itself: notes for coding agents and the
+// husky/eslint setup of this repo's own development workflow.
+project.npmignore?.addPatterns("/CLAUDE.md", "/.eslintignore", "/.husky/");
 
 // Ensure the root tsconfig files do not apply to example/*
 project.tsconfig?.addExclude("example/**");
