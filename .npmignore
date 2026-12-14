@@ -26,6 +26,9 @@ tsconfig.tsbuildinfo
 /projenrc/tsconfig.json
 !.jsii
 /example/
+/CLAUDE.md
+/.eslintignore
+/.husky/
 /.gitattributes
 /.projenrc.ts
 /projenrc

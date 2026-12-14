@@ -1,4 +1,4 @@
-import { awscdk, TextFile } from "projen";
+import { awscdk, ReleasableCommits, TextFile } from "projen";
 
 const project = new awscdk.AwsCdkConstructLibrary({
   name: "waf-http-api",
@@ -25,6 +25,11 @@ const project = new awscdk.AwsCdkConstructLibrary({
   // consumer pinned below 10.5.1 - including this repo's own example.
   constructsVersion: "10.0.5",
   defaultReleaseBranch: "main",
+  // Release only when a feat or fix commit landed since the last tag. Otherwise every merge,
+  // including the weekly dependency-upgrade PRs (chore), publishes a new patch version that is
+  // identical for consumers. The check reads the PR's own commit messages (`git log
+  // --no-merges`), not the merge commit or the PR title.
+  releasableCommits: ReleasableCommits.featuresAndFixes(),
   jsiiVersion: "~6.0.0",
   // Match the TypeScript that jsii itself compiles with (it pins ~6.0), so the dev-time
   // compiler and the one producing the published output agree.
@@ -97,6 +102,9 @@ new TextFile(project, ".eslintignore", {
 // Without this they are packed into the npm tarball - example/typescript/package-lock.json
 // alone was 156kB of a 160kB package.
 project.npmignore?.addPatterns("/example/");
+// Repo-only files that projen does not ignore by itself: notes for coding agents and the
+// husky/eslint setup of this repo's own development workflow.
+project.npmignore?.addPatterns("/CLAUDE.md", "/.eslintignore", "/.husky/");
 
 // Ensure the root tsconfig files do not apply to example/*
 project.tsconfig?.addExclude("example/**");
