@@ -25,7 +25,7 @@ This example creates:
 
 ## Prerequisites
 
-- Python 3.8 or later
+- Python 3.10 or later
 - AWS CDK CLI installed (`npm install -g aws-cdk`)
 - AWS credentials configured
 
